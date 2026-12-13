@@ -4,12 +4,12 @@
     <title>{{ .Site.Title }}</title>
 
     <meta name="title" content="{{ with .Params.name }}{{ . }}{{ else }}{{ .Site.Title }}{{ end }}" />
-    <meta name="description" content="{{ with .Params.description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
+    <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="{{ .Permalink }}" />
     <meta property="og:title" content="{{ with .Params.name }}{{ . }}{{ else }}{{ .Site.Title }}{{ end }}" />
-    <meta property="og:description" content="{{ with .Params.description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
+    <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
     {{ with .Params.profileImage }}
     {{ $img := replaceRE "^/" "" . }}
     <meta property="og:image" content="{{ $img | absURL }}" />
@@ -18,7 +18,7 @@
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="{{ .Permalink }}" />
     <meta property="twitter:title" content="{{ with .Params.name }}{{ . }}{{ else }}{{ .Site.Title }}{{ end }}" />
-    <meta property="twitter:description" content="{{ with .Params.description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
+    <meta property="twitter:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
     {{ with .Params.profileImage }}
     {{ $img := replaceRE "^/" "" . }}
     <meta property="twitter:image" content="{{ $img | absURL }}" />
